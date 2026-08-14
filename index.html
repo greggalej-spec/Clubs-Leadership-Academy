@@ -4,42 +4,41 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>School Clubs Leadership Academy — Trinidad &amp; Tobago</title>
-  <meta name="description" content="A free experiential leadership programme for secondary school club leaders in Trinidad and Tobago, run by the St. Mary's College Past Students' Union and COSTAATT. Cohort 4 — 2026/27.">
+  <meta name="description" content="An experiential leadership programme for secondary school club leaders in Trinidad and Tobago, run by the St. Mary's College Past Students' Union and COSTAATT. Cohort 4 — 2026/27.">
   <link rel="icon" type="image/jpeg" href="assets/img/logo-main.jpg">
   <meta property="og:title" content="School Clubs Leadership Academy">
-  <meta property="og:description" content="A free experiential leadership programme for secondary school club leaders in Trinidad and Tobago. Cohort 4 — 2026/27.">
+  <meta property="og:description" content="An experiential leadership programme for secondary school club leaders in Trinidad and Tobago. Cohort 4 — 2026/27.">
   <meta property="og:image" content="assets/img/cohort1-group-shot.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/styles.css">
 </head>
-<body>
+<body data-page="home">
 
   <header class="site-header" id="top">
-    <a class="brand" href="#top">
+    <a class="brand" href="index.html">
       <img src="assets/img/logo-main.jpg" alt="Clubs Leadership Academy logo" width="44" height="44">
       <span class="brand__name">Clubs Leadership<br>Academy</span>
     </a>
     <nav class="site-nav" aria-label="Main">
-      <a href="#programme">Programme</a>
-      <a href="#modules">Modules</a>
-      <a href="#gallery">Gallery</a>
-      <a href="#people">People</a>
-      <a href="#schools">Schools &amp; Sponsors</a>
+      <a href="content.html">Content</a>
+      <a href="cohorts.html">Cohorts</a>
+      <a href="sponsors.html">Sponsors</a>
+      <a href="index.html#people">People</a>
     </nav>
-    <a class="btn btn--nav" href="#apply" data-apply-cta>Apply</a>
+    <a class="btn btn--nav" href="apply.html">Apply</a>
   </header>
 
   <!-- ============ HERO ============ -->
   <section class="hero">
     <div class="hero__copy">
-      <p class="kicker"><span class="kicker__badge">4th Annual</span> Free for every participant</p>
+      <p class="kicker"><span class="kicker__badge">4th Annual</span> Port of Spain &amp; San Fernando</p>
       <h1 class="hero__title">Lead your<br>club. Change<br>your school.</h1>
       <p class="hero__sub">An experiential learning programme that empowers the leaders of clubs and organisations in Trinidad &amp; Tobago's secondary schools — run by the St.&nbsp;Mary's College Past Students' Union and COSTAATT.</p>
       <div class="hero__actions">
-        <a class="btn btn--primary" href="#apply" data-apply-cta>Apply for Cohort&nbsp;4</a>
-        <a class="btn btn--ghost" href="#gallery">See it in action</a>
+        <a class="btn btn--primary" href="apply.html">Apply for Cohort&nbsp;4</a>
+        <a class="btn btn--ghost" href="cohorts.html">See past cohorts</a>
       </div>
       <p class="hero__dates" data-dates-label></p>
     </div>
@@ -71,11 +70,12 @@
     <div class="programme__statement">
       <h2 class="section-title">Built for the students who <em>run things</em></h2>
       <p>If you hold a leadership role in a club at your secondary school, this programme was made for you. Across five modules you'll practise strategic planning, communication, motivation, time management and more — taught by respected coaches, captains of industry, academia and our heroes.</p>
+      <p class="programme__more"><a href="content.html">Explore the programme content →</a></p>
     </div>
     <ul class="programme__facts">
-      <li><strong>Free</strong><span>No cost to participants — ever</span></li>
       <li><strong>North &amp; South</strong><span>Live sessions in Port of Spain and San Fernando</span></li>
       <li><strong>Blended</strong><span>3 online interactive seminars + 2 live Saturday sessions</span></li>
+      <li><strong>Real trainers</strong><span>Coaches, captains of industry, academia and our heroes</span></li>
       <li><strong>Full commitment</strong><span>Participants attend every session</span></li>
     </ul>
   </section>
@@ -110,34 +110,31 @@
         <p class="module__desc">Managing change and crises</p>
       </li>
     </ol>
+    <p class="modules__more"><a href="content.html">Syllabus breakdown and key points →</a></p>
   </section>
 
-  <!-- ============ GALLERY ============ -->
+  <!-- ============ HIGHLIGHTS ============ -->
   <section class="gallery" id="gallery">
     <div class="gallery__head">
       <h2 class="section-title">This is what leadership training looks like</h2>
-      <p class="gallery__note">Moments from past cohorts — icebreakers, crisis simulations, podcast panels and certificate day.</p>
+      <p class="gallery__note">Icebreakers, crisis simulations, podcast panels and certificate day — every cohort has its own photo page, and participants can download photos for personal use.</p>
     </div>
-
-    <div class="gallery__video">
-      <video controls preload="none" poster="assets/img/video-poster.jpg" playsinline>
-        <source src="assets/video/highlight.mp4" type="video/mp4">
-      </video>
-      <p class="gallery__video-caption">Certificate day celebrations ·
-        <a href="https://tinyurl.com/ClubsLeadershipAcademyVideo" target="_blank" rel="noopener">watch past participants tell the full story on YouTube&nbsp;→</a>
-      </p>
+    <div class="highlights" data-highlights></div>
+    <div class="gallery__more">
+      <a class="btn btn--primary" href="cohorts.html">Browse all cohorts</a>
+      <a class="btn btn--ghost" href="https://tinyurl.com/ClubsLeadershipAcademyVideo" target="_blank" rel="noopener">Hear from past participants</a>
     </div>
-
-    <div class="gallery__grid" data-gallery></div>
   </section>
 
   <!-- ============ APPLY ============ -->
   <section class="apply" id="apply">
     <p class="kicker kicker--inverse">Cohort 4 · <span data-cohort-years></span></p>
     <h2 class="apply__title">Your school<br>needs leaders.</h2>
-    <p class="apply__sub" data-apply-note></p>
-    <div class="apply__actions" data-apply-actions></div>
-    <p class="apply__fineprint">Schools may nominate up to five students, and every student — nominated or not — completes the application form. Open to male and female students who hold leadership roles in clubs at their school.</p>
+    <p class="apply__sub">Students, facilitators, coordinators, speakers — the Academy runs on people who step up. Find your place in Cohort 4.</p>
+    <div class="apply__actions">
+      <a class="btn btn--gold" href="apply.html">See the four ways to apply</a>
+    </div>
+    <p class="apply__fineprint">Schools may nominate up to five students, and every student — nominated or not — completes the application form. Open to students who hold leadership roles in clubs at their school.</p>
   </section>
 
   <!-- ============ PEOPLE ============ -->
@@ -179,8 +176,8 @@
     </div>
     <div class="schools__col">
       <h2>For sponsors</h2>
-      <p>The Academy is free for every participant because sponsors make it so. Past cohorts have been sponsored by Caribbean Gas Chemical Limited (CGCL). Join them in building Trinidad &amp; Tobago's next generation of leaders.</p>
-      <a class="btn btn--dark" href="mailto:president@cicpsu.org?subject=Sponsoring%20the%20Schools%20Clubs%20Leadership%20Academy">Become a sponsor</a>
+      <p>Sponsors keep the Academy within reach of every student leader in Trinidad &amp; Tobago. Past cohorts have been sponsored by Caribbean Gas Chemical Limited (CGCL).</p>
+      <a class="btn btn--dark" href="sponsors.html">Learn about sponsoring</a>
     </div>
   </section>
 
@@ -190,6 +187,12 @@
       <img src="assets/img/logo-hands.jpg" alt="" width="72" height="72">
       <p>School Clubs Leadership Academy<br><span>St. Mary's College Past Students' Union &amp; COSTAATT</span></p>
     </div>
+    <nav class="site-footer__pages" aria-label="Footer">
+      <a href="content.html">Content</a>
+      <a href="cohorts.html">Cohorts</a>
+      <a href="apply.html">Apply</a>
+      <a href="sponsors.html">Sponsors</a>
+    </nav>
     <div class="site-footer__links">
       <a href="https://www.instagram.com/leadership.academy.tt" target="_blank" rel="noopener">@leadership.academy.tt</a>
       <a href="mailto:president@cicpsu.org">president@cicpsu.org</a>
@@ -197,12 +200,6 @@
     </div>
     <p class="site-footer__note">© <span data-year></span> School Clubs Leadership Academy · Trinidad &amp; Tobago</p>
   </footer>
-
-  <dialog class="lightbox" data-lightbox>
-    <button class="lightbox__close" aria-label="Close">&times;</button>
-    <img src="" alt="">
-    <p class="lightbox__caption"></p>
-  </dialog>
 
   <script src="data/site-data.js"></script>
   <script src="assets/js/main.js"></script>
