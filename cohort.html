@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cohort — School Clubs Leadership Academy</title>
+  <meta name="description" content="Photos and video from a cohort of the School Clubs Leadership Academy, Trinidad and Tobago. Free to download for personal use.">
+  <link rel="icon" type="image/jpeg" href="assets/img/logo-main.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body data-page="cohort">
+
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <img src="assets/img/logo-main.jpg" alt="Clubs Leadership Academy logo" width="44" height="44">
+      <span class="brand__name">Clubs Leadership<br>Academy</span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="content.html">Content</a>
+      <a href="cohorts.html">Cohorts</a>
+      <a href="sponsors.html">Sponsors</a>
+      <a href="index.html#people">People</a>
+    </nav>
+    <a class="btn btn--nav" href="apply.html">Apply</a>
+  </header>
+
+  <section class="page-head">
+    <p class="kicker"><a class="page-head__back" href="cohorts.html">← All cohorts</a></p>
+    <h1 class="page-head__title">Cohort <span data-this-cohort></span></h1>
+    <p class="kicker"><span class="kicker__badge" data-this-years></span></p>
+    <p class="page-head__sub" data-this-summary></p>
+    <p class="page-head__note">Photos are free to download for personal use by participants and their families — tap a photo to view it, or use the download button under each one.</p>
+  </section>
+
+  <section class="cohort-media">
+    <div class="gallery__video" data-cohort-video></div>
+    <div class="photo-grid" data-cohort-photos></div>
+    <div class="cohort-media__empty" data-cohort-empty>
+      <p>Photos from this cohort haven't been added yet — check back soon.</p>
+    </div>
+    <div class="cohort-media__nav" data-cohort-nav></div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="site-footer__brand">
+      <img src="assets/img/logo-hands.jpg" alt="" width="72" height="72">
+      <p>School Clubs Leadership Academy<br><span>St. Mary's College Past Students' Union &amp; COSTAATT</span></p>
+    </div>
+    <nav class="site-footer__pages" aria-label="Footer">
+      <a href="content.html">Content</a>
+      <a href="cohorts.html">Cohorts</a>
+      <a href="apply.html">Apply</a>
+      <a href="sponsors.html">Sponsors</a>
+    </nav>
+    <div class="site-footer__links">
+      <a href="https://www.instagram.com/leadership.academy.tt" target="_blank" rel="noopener">@leadership.academy.tt</a>
+      <a href="mailto:president@cicpsu.org">president@cicpsu.org</a>
+      <a href="tel:+18687747624">868-774-7624</a>
+    </div>
+    <p class="site-footer__note">© <span data-year></span> School Clubs Leadership Academy · Trinidad &amp; Tobago</p>
+  </footer>
+
+  <dialog class="lightbox" data-lightbox>
+    <button class="lightbox__close" aria-label="Close">&times;</button>
+    <img src="" alt="">
+    <div class="lightbox__bar">
+      <p class="lightbox__caption"></p>
+      <a class="lightbox__download btn btn--gold" href="" download>Download</a>
+    </div>
+  </dialog>
+
+  <script src="data/site-data.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
