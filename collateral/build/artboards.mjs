@@ -80,7 +80,7 @@ add({ ...WA, id: 'whatsapp-4-deadline', name: 'Deadline countdown', body: `
   <div class="row between center">${lockup()}${deadlineChip('Closing')}</div>
   <div class="grow" style="display:flex;flex-direction:column;justify-content:center">
     <div class="eyebrow">Applications close</div>
-    <div class="d" style="font-size:4.6em;line-height:.95;margin-top:.1em">Sept<span class="shout">&nbsp;1</span></div>
+    <div class="d" style="font-size:4.6em;line-height:.95;margin-top:.1em">${C.deadlineMonthShort}<span class="shout">&nbsp;${C.deadlineDay}</span></div>
     <div class="d d-md" style="margin-top:.35em">${C.year}</div>
     <p class="t muted" style="margin-top:.7em;max-width:16em">
       ${C.sessionsLine} · ${C.locations.join(' &amp; ')}
@@ -125,7 +125,7 @@ add({ ...ST, id: 'story-1-countdown', name: 'Big-date countdown', body: `
   <div class="grow" style="display:flex;flex-direction:column;justify-content:center">
     <div class="eyebrow">Applications close</div>
     <div class="d" style="font-size:3.9em;line-height:.95;margin-top:.15em">
-      Sept<br><span class="shout">1</span>
+      ${C.deadlineMonthShort}<br><span class="shout">${C.deadlineDay}</span>
     </div>
     <div class="d d-md" style="margin-top:.3em">${C.year}</div>
     <p class="t-lg muted" style="margin-top:.8em;max-width:13em">
@@ -281,7 +281,7 @@ add({ ...PO, id: 'post-5-lastcall', name: 'Last call', body: `
   <div class="row between center">${lockup()}<span class="eyebrow">${C.cohort} · ${C.year}</span></div>
   <div class="grow" style="display:flex;flex-direction:column;justify-content:center">
     <div class="slab d d-md" style="align-self:flex-start">Last call</div>
-    <h1 class="d d-hero" style="margin-top:.45em">Applications<br>close<br><span class="shout swash">Sept 1</span></h1>
+    <h1 class="d d-hero" style="margin-top:.45em">Applications<br>close<br><span class="shout swash">${C.deadlineMonthShort} ${C.deadlineDay}</span></h1>
     <p class="t-lg muted" style="margin-top:.75em;max-width:15em">
       ${C.sessionsLine} · ${C.locations.join(' &amp; ')} · ${C.time}
     </p>

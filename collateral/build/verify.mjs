@@ -88,6 +88,25 @@ for (const a of ARTBOARDS) {
   if (months) fail(`${a.id}: names an unsourced month: ${[...new Set(months)].join(', ')}`);
 }
 
+/* ---- 4b. No month may be hardcoded in an artboard template. A literal
+   "Sept" survives a deadline change silently — the exact failure this
+   content-file arrangement exists to prevent.
+
+   This has to read the SOURCE FILES, not the artboard objects: a template
+   literal interpolates when the module loads, so by the time `a.body` exists
+   an interpolated month and a typed one are the same string. Stripping the
+   ${...} expressions first leaves only what an author actually typed. */
+for (const src of ['artboards.mjs', 'artboards-extra.mjs']) {
+  const text = (await readFile(join(here, src), 'utf8'))
+    .replace(/\$\{[\s\S]*?\}/g, '')   // drop interpolations
+    .replace(/^\s*\/\/.*$/gm, '')     // and comments
+    .replace(/\/\*[\s\S]*?\*\//g, '');
+  const hits = text.match(/\b(January|February|March|April|June|July|August|November|December|Sept)\b/g);
+  if (hits) {
+    fail(`${src}: hardcoded month ${[...new Set(hits)].join(', ')} — use C.deadlineMonthShort / C.days`);
+  }
+}
+
 /* ---- 5. Rendered PNGs must match their declared dimensions.
    Reads the IHDR chunk directly — no image library needed. */
 const pngSize = async (path) => {

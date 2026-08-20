@@ -22,6 +22,13 @@ export const C = {
   extended:      true,
   previousDeadline: 'August 22',
 
+  // Big-type variants of the same date, for the three artboards that set the
+  // month and day at display size. These exist so nothing hardcodes "Sept":
+  // a hardcoded month survives a date change silently, which is exactly the
+  // drift this file is meant to prevent. Keep them in step with `deadline`.
+  deadlineMonthShort: 'Sept',
+  deadlineDay:        '1',
+
   applyUrl:      'https://tinyurl.com/ApplicationCohort4',
   // Shown as text. The protocol is dropped: it reads as noise, and those 8
   // characters were long enough to collide with QR codes and deadline chips.
