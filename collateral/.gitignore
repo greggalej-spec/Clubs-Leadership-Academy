@@ -6,3 +6,6 @@ fonts/gf.css
 
 # Never commit a dependency tree into a static site
 node_modules/
+
+# Derived deliverable — rebuild with build/zip.mjs
+*.zip
