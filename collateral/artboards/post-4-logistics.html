@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>post-4-logistics</title>
+<link rel="stylesheet" href="../base.css">
+<style>
+  body { display: grid; place-items: start center; }
+  .artboard {
+    --w: 1080px; --h: 1350px;
+  }
+</style>
+</head>
+<body>
+<div class="artboard on-paper">
+<div class="stack pad-lg">
+  <div class="row between center"><div class="lockup">
+  <img src="../../assets/img/logo-main.jpg" alt="Clubs Leadership Academy">
+  <span class="rule"></span><img src="../../assets/img/logo-costaatt.jpg" alt="COSTAATT">
+</div>
+<div class="slab d d-md" style="text-align:center;line-height:.95">
+  Cohort 4<br><span style="font-size:1.5em">2026</span>
+</div></div>
+  <div class="grow" style="display:flex;flex-direction:column;justify-content:center;gap:1.1em">
+    <h1 class="d d-xl">The <span class="swash">details</span></h1>
+    
+<div class="row between gap" style="align-items:flex-start">
+  <div>
+    <div class="eyebrow">When</div>
+    <div class="d d-sm" style="margin-top:.2em">Saturdays in October</div>
+    <div class="t-sm muted">9:00am – 12:00pm</div>
+  </div>
+  <div>
+    <div class="eyebrow">Where</div>
+    <div class="d d-sm" style="margin-top:.2em;line-height:1.08">Port of Spain<br>San Fernando</div>
+  </div>
+  <div>
+    <div class="eyebrow">Sessions</div>
+    <div class="d d-sm" style="margin-top:.2em">6 in total</div>
+    <div class="t-sm muted">Attend all 6</div>
+  </div>
+</div>
+    <div class="rule-h"></div>
+    <div class="pillars" style="gap:.5em .9em">
+      <div><div class="t b">Leadership Training</div><div class="t-sm muted" style="margin-top:.1em">Develop the skills to lead with confidence.</div></div><div><div class="t b">Team Building</div><div class="t-sm muted" style="margin-top:.1em">Collaborate, connect, and create strong relationships.</div></div><div><div class="t b">Public Speaking</div><div class="t-sm muted" style="margin-top:.1em">Build your voice and communicate with impact.</div></div><div><div class="t b">Certificate</div><div class="t-sm muted" style="margin-top:.1em">Earn a certificate of participation upon completion.</div></div>
+    </div>
+    <div class="slab slab-navy" style="align-self:flex-start;font-family:var(--font-body);text-transform:none;font-size:var(--tmin);font-weight:600;line-height:1.4;padding:.5em .7em">
+      All 6 sessions must be attended to receive completion recognition.
+    </div>
+  </div>
+  
+<a class="apply-bar" href="https://tinyurl.com/ApplicationCohort4">
+  <span class="apply-bar-when">Apply by September 1</span>
+  <span class="apply-bar-url">tinyurl.com/ApplicationCohort4</span>
+</a>
+</div></div>
+<script>
+/* Overflow probe — TWO kinds, because they fail differently.
+
+   1. Past the canvas: the artboard is overflow:hidden, so content running off
+      the sheet is clipped silently.
+   2. Past its own container: a flex child (.grow) can be squeezed below its
+      content height. The content then spills over the NEXT section and the
+      text visibly overlaps — while every box still sits inside the artboard,
+      so a bounds-only check reports all clear. This one shipped once already.
+
+   build/probe.mjs reads the result back via --dump-dom. */
+addEventListener('load', () => {
+  const ab = document.querySelector('.artboard');
+  const box = ab.getBoundingClientRect();
+  let over = 0, el = '', kind = '';
+
+  const note = (d, n, k) => {
+    if (d <= over) return;
+    over = d; kind = k;
+    el = n.tagName + '.' + (n.className || '-') + ' :: ' + (n.textContent || '').trim().slice(0, 30);
+  };
+
+  for (const n of ab.querySelectorAll('*')) {
+    if (!n.getClientRects().length) continue;
+    const r = n.getBoundingClientRect();
+    note(Math.max(r.bottom - box.bottom, r.right - box.right,
+                  box.top - r.top, box.left - r.left), n, 'canvas');
+  }
+
+  /* Container overflow, measured from CHILD ELEMENT rects rather than
+     scrollHeight. scrollHeight also counts glyphs poking outside a tight
+     line box, so with line-height:0.93 every display heading looked broken.
+     Child rects measure how the children actually STACK, which is the thing
+     that makes one section print on top of the next. */
+  const EXEMPT = /(ph-wrap|qr|artboard)/;
+  for (const n of ab.querySelectorAll('div, section')) {
+    if (EXEMPT.test(n.className || '')) continue;
+    // Inline children report the GLYPH box, which legitimately exceeds a tight
+    // line box — counting them flagged every large heading. Only block-level
+    // children tell you how content actually stacks.
+    const kids = [...n.children].filter(k => k.getClientRects().length &&
+      getComputedStyle(k).display !== 'inline');
+    if (!kids.length) continue;
+    const cs = getComputedStyle(n);
+    if (cs.position === 'absolute' || cs.display === 'none') continue;
+    const r = n.getBoundingClientRect();
+    const inner = r.bottom - parseFloat(cs.paddingBottom || 0);
+    const lowest = Math.max(...kids.map(k => k.getBoundingClientRect().bottom));
+    note(lowest - inner, n, 'self');
+  }
+
+  document.title = 'PROBE|' + Math.round(over) + '|' + kind + '|' +
+                   String(el).replace(/[<>|]/g, ' ').slice(0, 80);
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>flyer-9-student</title>
+<link rel="stylesheet" href="../base.css">
+<style>
+  @page { size: A4; margin: 0; }
+  html, body { background: #fff; margin: 0; padding: 0; }
+  body { display: block; }
+  /* Without this Chrome drops every background fill when printing, which
+     would render the navy sheets as white paper with white text. */
+  * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+  .artboard {
+    --w: 210mm; --h: 297mm;
+    font-size: calc(var(--w) / 34);
+    --tmin: calc(var(--w) / 40);
+    /* Bleed-free: the sheet is exactly one page. */
+    page-break-after: avoid;
+  }
+</style>
+</head>
+<body>
+<div class="artboard">
+<div class="stack">
+  <div class="fixed" style="height:36%;position:relative">
+    <div class="ph-wrap soft" style="position:absolute;inset:0"><img src="../../assets/img/cohort1-icebreaker-2.jpg" alt=""></div>
+    <div class="ph-scrim" style="background:linear-gradient(to bottom,oklch(0.19 0.05 262/.7),transparent 40%,oklch(0.19 0.05 262/.97))"></div>
+    <div class="pad-lg" style="position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;justify-content:space-between">
+      <div class="row between center"><div class="lockup">
+  <img src="../../assets/img/logo-main.jpg" alt="Clubs Leadership Academy">
+  <span class="rule"></span><img src="../../assets/img/logo-costaatt.jpg" alt="COSTAATT">
+</div>
+<div class="slab d d-md" style="text-align:center;line-height:.95">
+  Cohort 4<br><span style="font-size:1.5em">2026</span>
+</div></div>
+      <h1 class="d d-xl">You already<br><span class="shout swash">run things.</span></h1>
+    </div>
+  </div>
+  <div class="grow pad-lg" style="display:flex;flex-direction:column;justify-content:center;gap:.9em">
+    <p class="t-lg">
+      If you lead a club, a team or a programme at school, this is the training
+      nobody gives you. 6 Saturdays, Port of Spain and San Fernando.
+    </p>
+    <div>
+<div class="pillars ">
+  <div class="pillar tone-red">
+    <h3>Grow Your Mind</h3>
+  </div><div class="pillar tone-yellow">
+    <h3>Level Up Your Skills</h3>
+  </div><div class="pillar tone-green">
+    <h3>Manage Like a Boss</h3>
+  </div><div class="pillar tone-blue">
+    <h3>Build Your Impact</h3>
+  </div>
+</div></div>
+    <div class="rule-h"></div>
+    
+<div class="row between gap" style="align-items:flex-start">
+  <div>
+    <div class="eyebrow">When</div>
+    <div class="d d-sm" style="margin-top:.2em">Saturdays in October</div>
+    <div class="t-sm muted">9:00am – 12:00pm</div>
+  </div>
+  <div>
+    <div class="eyebrow">Where</div>
+    <div class="d d-sm" style="margin-top:.2em;line-height:1.08">Port of Spain<br>San Fernando</div>
+  </div>
+  
+</div>
+  </div>
+  <div class="band-yellow fixed pad-lg" style="padding-top:.95em;padding-bottom:.95em">
+    
+<div class="scan-tap">
+  <a class="qr" style="width:calc(var(--w) * 0.18);height:calc(var(--w) * 0.18)" href="https://tinyurl.com/ApplicationCohort4"><svg preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 37 37" shape-rendering="crispEdges"><path stroke="#0a1733" d="M0 0.5h7m1 0h1m1 0h2m1 0h1m1 0h5m2 0h1m1 0h4m2 0h7M0 1.5h1m5 0h1m1 0h1m2 0h1m1 0h1m1 0h2m3 0h1m1 0h3m2 0h1m2 0h1m5 0h1M0 2.5h1m1 0h3m1 0h1m3 0h2m1 0h1m2 0h1m2 0h3m2 0h1m1 0h2m2 0h1m1 0h3m1 0h1M0 3.5h1m1 0h3m1 0h1m1 0h3m1 0h1m1 0h1m3 0h3m2 0h1m2 0h1m3 0h1m1 0h3m1 0h1M0 4.5h1m1 0h3m1 0h1m1 0h1m1 0h2m2 0h2m3 0h2m1 0h3m1 0h2m2 0h1m1 0h3m1 0h1M0 5.5h1m5 0h1m1 0h1m1 0h1m2 0h2m2 0h1m2 0h4m3 0h2m1 0h1m5 0h1M0 6.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M10 7.5h2m2 0h1m1 0h1m4 0h2m1 0h2M3 8.5h1m2 0h1m3 0h3m1 0h3m1 0h2m3 0h2m1 0h2m3 0h3m1 0h2M0 9.5h5m4 0h3m1 0h2m2 0h3m2 0h1m1 0h1m2 0h1m2 0h2m1 0h2m1 0h1M2 10.5h1m1 0h3m1 0h2m2 0h2m3 0h2m1 0h1m7 0h1m1 0h3m2 0h2M0 11.5h3m1 0h2m2 0h1m1 0h2m7 0h1m1 0h5m1 0h1m4 0h1M0 12.5h3m1 0h4m1 0h2m1 0h3m3 0h4m1 0h1m1 0h1m2 0h3m5 0h1M1 13.5h5m2 0h1m2 0h2m2 0h3m1 0h1m2 0h5m3 0h2m1 0h1m2 0h1M0 14.5h3m2 0h4m1 0h4m4 0h2m1 0h1m2 0h1m1 0h1m1 0h1m2 0h1m2 0h1m1 0h1M0 15.5h2m1 0h3m2 0h1m1 0h1m1 0h1m1 0h3m2 0h3m1 0h1m1 0h5m1 0h2m2 0h2M1 16.5h1m4 0h3m2 0h1m5 0h2m2 0h4m1 0h1m3 0h2m1 0h3M0 17.5h3m2 0h1m1 0h1m3 0h10m2 0h1m2 0h1m1 0h1m1 0h1m1 0h3m1 0h1M1 18.5h1m1 0h1m1 0h2m2 0h3m4 0h3m2 0h3m1 0h1m4 0h1m2 0h4M3 19.5h2m2 0h1m1 0h2m6 0h4m5 0h1m1 0h1m1 0h1m3 0h3M0 20.5h2m1 0h6m3 0h4m4 0h1m3 0h3m1 0h1m1 0h4m2 0h1M1 21.5h1m1 0h1m6 0h1m4 0h1m1 0h1m1 0h2m3 0h2m3 0h2m2 0h1m1 0h2M0 22.5h4m1 0h3m1 0h6m3 0h1m1 0h2m1 0h1m1 0h2m2 0h4m2 0h2M2 23.5h3m2 0h2m1 0h1m3 0h3m1 0h2m1 0h1m3 0h1m6 0h1m2 0h2M1 24.5h1m1 0h6m1 0h4m5 0h1m1 0h2m3 0h3m1 0h2m3 0h1M1 25.5h1m3 0h1m2 0h1m1 0h2m4 0h1m1 0h1m1 0h1m2 0h1m2 0h2m1 0h1m1 0h1m4 0h1M0 26.5h1m2 0h1m1 0h2m4 0h4m2 0h2m2 0h1m1 0h1m2 0h5m1 0h2m2 0h1M1 27.5h1m2 0h1m5 0h1m1 0h1m6 0h3m1 0h1m1 0h1m2 0h1m1 0h2M0 28.5h7m4 0h1m1 0h1m1 0h1m1 0h1m2 0h1m3 0h1m2 0h8m1 0h1M8 29.5h3m1 0h2m1 0h1m5 0h4m1 0h1m1 0h1m3 0h1m3 0h1M0 30.5h7m5 0h2m3 0h1m7 0h1m1 0h2m1 0h1m1 0h1m1 0h3M0 31.5h1m5 0h1m3 0h1m2 0h3m1 0h1m1 0h1m2 0h1m3 0h1m1 0h1m3 0h1m1 0h1M0 32.5h1m1 0h3m1 0h1m3 0h2m1 0h2m2 0h3m3 0h2m1 0h1m1 0h6m1 0h1M0 33.5h1m1 0h3m1 0h1m1 0h3m1 0h2m1 0h2m4 0h1m1 0h2m4 0h1m1 0h2m2 0h2M0 34.5h1m1 0h3m1 0h1m2 0h1m2 0h1m5 0h1m2 0h1m1 0h2m4 0h1m2 0h2m2 0h1M0 35.5h1m5 0h1m2 0h1m2 0h1m4 0h1m3 0h12M0 36.5h7m6 0h2m1 0h1m1 0h3m1 0h3m2 0h2m2 0h1m1 0h1m1 0h2"/></svg>
+</a>
+  <div class="scan-tap-copy">
+    <div class="row gap-s center">
+<svg class="arrow-curve flip" viewBox="0 0 120 90" aria-hidden="true">
+  <path d="M4 8C46 2 96 16 108 56" fill="none" stroke-linecap="round"/>
+  <path d="M112 74 L96 46 L118 50 Z"/>
+</svg><span class="d d-sm shout">Scan the code</span></div>
+    <div class="t-sm b" style="margin:.35em 0 .3em">or tap the link below</div>
+    <a class="t-sm b link" href="https://tinyurl.com/ApplicationCohort4">tinyurl.com/ApplicationCohort4</a>
+    <div class="t-sm b" style="margin-top:.25em">Closes September 1, 2026</div>
+  </div>
+</div>
+  </div>
+</div></div>
+</body>
+</html>

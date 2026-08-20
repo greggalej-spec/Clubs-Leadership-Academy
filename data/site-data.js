@@ -10,12 +10,20 @@ window.SITE_DATA = {
   // (e.g. "https://tinyurl.com/LeadershipApplication27") and the
   // Apply buttons go live automatically. Leave null for the
   // "applications opening soon" state.
-  applicationUrl: null,
+  applicationUrl: "https://tinyurl.com/ApplicationCohort4",
 
   // When exact dates are confirmed, set e.g. "December 2026 – January 2027"
   // (or full session dates). Leave null to show the TBA label.
-  dates: null,
+  dates: "Saturdays in October 2026, 9:00am – 12:00pm",
   datesTbaLabel: "Dates for Cohort 4 will be announced soon",
+
+  // Application deadline. Extended from the August 22 date that was printed
+  // on the first run of flyers — that was a nudge to encourage submissions,
+  // not a hard close. Keep this in step with collateral/build/content.js.
+  deadline: "September 1, 2026",
+
+  // Session venues (from the Cohort 4 flyer).
+  locations: ["Port of Spain", "San Fernando"],
 
   // Contacts (from the 2025/26 brochure + invitation letter)
   contacts: {

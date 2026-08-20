@@ -1,0 +1,361 @@
+/* ==========================================================
+   Cohort 4 collateral — artboard primitives.
+   Colour + type tokens come from tokens.css, which is
+   GENERATED from the live site's stylesheet. Never hardcode
+   a hex here; if a colour is missing, add it to the site.
+
+   STANDING RULE (enforced by build/verify.mjs):
+   --yellow is oklch(0.83 …). It is a SHOUT on navy, never
+   text on paper — yellow-on-paper fails 4.5:1 badly.
+   ========================================================== */
+
+@import url('./tokens.css');
+@import url('./fonts/fonts.css');
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body { background: #4a4a4a; }
+
+/* --- the canvas ------------------------------------------
+   Every artboard is a fixed pixel canvas. One base font-size
+   derived from the width lets a single set of components work
+   at 1080, 1240 and 1600 wide without per-size overrides. */
+.artboard {
+  width: var(--w);
+  height: var(--h);
+  font-size: calc(var(--w) / 30);
+  /* LEGIBILITY FLOOR. Nothing renders smaller than this.
+     A 1080px asset viewed full-screen on a phone is shown at roughly
+     390 CSS px — a 0.36x reduction — and WhatsApp/Instagram re-encode
+     to JPEG on top of that. Text below ~w/32 turns to mush: it survives
+     on a desktop monitor and fails on the device everyone actually uses.
+     w/32 = 34px at 1080, which lands near 12 CSS px on a phone. */
+  --tmin: calc(var(--w) / 32);
+  /* Hairlines disappear under chroma subsampling — keep rules thick. */
+  --hair: calc(var(--w) / 460);
+  font-family: var(--font-body);
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--navy);
+  color: var(--cloud);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: geometricPrecision;
+}
+.artboard.on-paper { background: var(--paper); color: var(--ink); }
+.artboard.on-deep  { background: var(--navy-deep); }
+
+/* Faint depth so large navy fields aren't dead flat. */
+.artboard::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(120% 80% at 82% 6%, oklch(0.42 0.09 262 / 0.55), transparent 60%),
+    radial-gradient(90% 60% at 0% 100%, oklch(0.20 0.05 262 / 0.5), transparent 65%);
+  pointer-events: none;
+  z-index: 0;
+}
+.artboard.on-paper::before {
+  background: radial-gradient(100% 70% at 90% 0%, oklch(0.90 0.02 262 / 0.7), transparent 62%);
+}
+.artboard > * { position: relative; z-index: 1; }
+
+/* --- layout ---------------------------------------------- */
+.pad      { padding: 1.15em; }
+.pad-lg   { padding: 1.6em; }
+/* Instagram overlays its own UI top and bottom on Stories.
+   1080x1920 -> ~250px each end. 250/1920 = 13%. */
+.pad-story{ padding: 14.2% 1.25em 15.5%; }
+.stack    { display: flex; flex-direction: column; height: 100%; }
+.grow     { flex: 1 1 auto; min-height: 0; }
+/* Sections that must never be flex-squeezed. Without this, a band whose
+   content outgrows its share is compressed and its text clipped silently —
+   the overflow probe sees nothing because the BOX still fits. With it, the
+   content pushes past the canvas and the probe catches it. */
+.fixed    { flex: 0 0 auto; }
+.row      { display: flex; align-items: center; }
+.gap-s    { gap: 0.4em; }
+.gap      { gap: 0.75em; }
+.between  { justify-content: space-between; }
+.center   { align-items: center; }
+.tc       { text-align: center; }
+
+/* --- display type ---------------------------------------- */
+.d {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  /* 0.85 is tighter than Anton's cap height: on any heading that wraps to a
+     second line the glyphs collided, and the swash underline landed on the
+     next line's caps. 0.93 keeps the poster tightness without the overlap. */
+  line-height: 0.93;
+  letter-spacing: 0.004em;
+  font-weight: 400;
+}
+.d-hero { font-size: 3.5em; }
+.d-xl   { font-size: 2.75em; }
+.d-lg   { font-size: 2.05em; }
+.d-md   { font-size: 1.5em; }
+.d-sm   { font-size: 1.1em; }
+.shout  { color: var(--yellow); }
+.on-paper .shout { color: var(--navy); }   /* never yellow text on paper */
+
+/* Yellow swash under a word — the originals' signature stroke,
+   drawn as a background so it never affects line height. */
+.swash {
+  /* Baseline-relative underline. Background-image approaches position against
+     the inline box, whose top edge varies with the font's metrics — at display
+     sizes with tight leading that repeatedly landed mid-glyph or on the line
+     below, reading as a strikethrough. text-underline-offset is measured from
+     the baseline, so it is correct at every size. */
+  text-decoration: underline;
+  text-decoration-color: var(--yellow);
+  text-decoration-thickness: 0.075em;
+  text-underline-offset: 0.07em;
+  text-decoration-skip-ink: none;
+}
+.on-paper .swash { text-decoration-color: var(--navy); }
+.band-yellow .swash { text-decoration-color: var(--navy-deep); }
+
+/* --- body type -------------------------------------------
+   All sized off --tmin so no asset can smuggle in text that
+   dies in a WhatsApp thumbnail. Weight is bumped too: thin
+   strokes are the first casualty of JPEG recompression. */
+.t     { font-size: calc(var(--tmin) * 1.14); line-height: 1.42; }
+.t-lg  { font-size: calc(var(--tmin) * 1.34); line-height: 1.38; }
+.t-sm  { font-size: var(--tmin); line-height: 1.38; font-weight: 500; }
+.muted { color: var(--cloud-dim); }
+.on-paper .muted { color: var(--ink-soft); }
+.b     { font-weight: 700; }
+
+.eyebrow {
+  font-size: calc(var(--tmin) * 0.92);
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--yellow);
+}
+.on-paper .eyebrow { color: var(--navy); }
+
+/* Thick enough to survive chroma subsampling. */
+.rule-h { height: var(--hair); background: var(--navy-line); border: 0; }
+.on-paper .rule-h { background: oklch(0.78 0.02 262); }
+
+/* --- angled bands: the brush energy, kept crisp ---------- */
+.band {
+  background: var(--navy-deep);
+  clip-path: polygon(0 0, 100% 2.2%, 100% 100%, 0 97.8%);
+}
+.band-yellow {
+  background: var(--yellow);
+  color: var(--navy-deep);
+  clip-path: polygon(0 2.4%, 100% 0, 100% 97.6%, 0 100%);
+}
+.slab {
+  display: inline-block;
+  background: var(--yellow);
+  color: var(--navy-deep);
+  padding: 0.16em 0.44em 0.3em;
+  line-height: 1.0;
+  transform: rotate(-1.4deg);
+}
+.slab-navy { background: var(--navy); color: var(--cloud); }
+
+/* --- call to action -------------------------------------- */
+.cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  background: var(--yellow);
+  color: var(--navy-deep);
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  font-size: 1.15em;
+  letter-spacing: 0.01em;
+  padding: 0.34em 0.7em 0.38em;
+  border-radius: var(--radius);
+  align-self: flex-start;   /* a column flex parent would otherwise stretch it */
+}
+.tc .cta { align-self: center; }
+.cta-url {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: var(--tmin);
+  letter-spacing: 0;
+  text-transform: none;
+  word-break: break-all;
+}
+
+/* --- deadline chip --------------------------------------- */
+.chip {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.35em;
+  border: calc(var(--hair) * 2) solid var(--yellow);
+  color: var(--yellow);
+  padding: 0.22em 0.5em 0.26em;
+  border-radius: var(--radius);
+  font-weight: 800;
+  font-size: calc(var(--tmin) * 1.02);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.on-paper .chip { border-color: var(--navy); color: var(--navy); }
+
+/* --- pillars (logo's four puzzle primaries) -------------- */
+.pillars { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.55em; }
+.pillars-4 { grid-template-columns: repeat(4, 1fr); }
+.pillar {
+  border-top: calc(var(--hair) * 2.6) solid var(--tone);
+  padding-top: 0.42em;
+}
+.pillar h3 {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  font-size: calc(var(--tmin) * 1.42);
+  line-height: 0.95;
+  font-weight: 400;
+  letter-spacing: 0.005em;
+}
+.pillar p { font-size: var(--tmin); line-height: 1.4; margin-top: 0.5em; color: var(--cloud-dim); }
+.on-paper .pillar p { color: var(--ink-soft); }
+.tone-red    { --tone: var(--red); }
+.tone-yellow { --tone: var(--yellow); }
+.tone-green  { --tone: var(--green); }
+.tone-blue   { --tone: var(--blue); }
+
+/* --- photography: duotone to unify 13 candid shots ------- */
+.ph-wrap { position: relative; overflow: hidden; background: var(--navy-deep); }
+/* The source photos are candid indoor shots that are already dim. Grayscale
+   plus a heavy navy multiply turned them to mud, so the duotone is lifted:
+   brightness above 1 and a lighter veil keep faces readable while the tint
+   still unifies thirteen different lighting conditions. */
+.ph-wrap img {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+  filter: grayscale(1) contrast(1.06) brightness(1.34);
+}
+.ph-wrap::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: var(--navy);
+  mix-blend-mode: multiply;
+  opacity: 0.42;
+}
+.ph-wrap.plain img { filter: none; }
+.ph-wrap.plain::after { display: none; }
+.ph-wrap.soft::after { opacity: 0.45; }
+/* Legibility floor under text sitting on a photo. */
+.ph-scrim {
+  position: absolute; inset: 0; z-index: 2;
+  background: linear-gradient(to top, oklch(0.19 0.05 262 / 0.95) 18%, oklch(0.19 0.05 262 / 0.35) 55%, transparent 80%);
+}
+
+/* --- logo lockup -----------------------------------------
+   Both supplied logos are JPEGs with white backgrounds, so they
+   float as white rectangles on navy. Seating them on one white
+   panel turns that artefact into a deliberate co-brand lockup. */
+.lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  background: #fff;
+  padding: 0.3em 0.52em;
+  border-radius: var(--radius);
+  align-self: flex-start;
+}
+.lockup img { height: 1.9em; width: auto; display: block; }
+.lockup .rule { width: 1px; align-self: stretch; background: var(--navy); opacity: 0.22; }
+.on-paper .lockup { background: transparent; padding-inline: 0; }
+
+/* --- stat ------------------------------------------------- */
+.stat-big {
+  font-family: var(--font-display);
+  font-size: 2.6em;
+  line-height: 0.82;
+  color: var(--yellow);
+}
+.on-paper .stat-big { color: var(--navy); }
+
+/* --- QR --------------------------------------------------- */
+.qr { background: #fff; padding: 0.28em; border-radius: var(--radius); display: block; flex: 0 0 auto; }
+.qr svg, .qr img { display: block; width: 100%; height: 100%; }
+
+/* --- links -----------------------------------------------
+   Anchors are used so Chrome's --print-to-pdf emits real clickable
+   link annotations. They must not inherit browser link styling. */
+a { color: inherit; text-decoration: none; }
+.link { text-decoration: none; }
+
+/* --- arrows ----------------------------------------------- */
+.arrow-in {
+  width: 0.62em; height: auto; fill: currentColor; flex: 0 0 auto;
+  margin-left: 0.1em;
+}
+.arrow-curve {
+  width: calc(var(--tmin) * 2.1);
+  height: auto;
+  flex: 0 0 auto;
+  fill: var(--yellow);
+  stroke: var(--yellow);
+  stroke-width: 5;
+  stroke-dasharray: 0;
+}
+.arrow-curve.flip { transform: scaleX(-1); }
+.on-paper .arrow-curve { fill: var(--navy); stroke: var(--navy); }
+
+/* --- apply bar --------------------------------------------
+   Two stacked lines behind a yellow accent rule. Stacking (rather than a
+   chip beside a URL) means the long link can never collide with a QR or
+   wrap mid-word, whatever the canvas width. */
+.apply-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1em;
+  border-left: calc(var(--hair) * 3) solid var(--yellow);
+  padding: 0.12em 0 0.16em 0.55em;
+  align-self: flex-start;
+  max-width: 100%;
+}
+.apply-bar-when {
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--yellow);
+  font-size: calc(var(--tmin) * 1.02);
+  line-height: 1.15;
+}
+.apply-bar-url {
+  font-weight: 700;
+  font-size: var(--tmin);
+  color: var(--cloud);
+  line-height: 1.2;
+  word-break: break-word;
+}
+.on-paper .apply-bar { border-left-color: var(--navy); }
+.on-paper .apply-bar-when { color: var(--navy); }
+.on-paper .apply-bar-url { color: var(--ink); }
+.band-yellow .apply-bar { border-left-color: var(--navy-deep); }
+.band-yellow .apply-bar-when,
+.band-yellow .apply-bar-url { color: var(--navy-deep); }
+.tc .apply-bar { align-self: center; }
+
+/* --- scan-or-tap block ------------------------------------ */
+.scan-tap { display: flex; align-items: center; gap: 0.85em; }
+.scan-tap-copy { min-width: 0; }
+.band-yellow .arrow-curve { fill: var(--navy-deep); stroke: var(--navy-deep); }
+.band-yellow .shout { color: var(--navy-deep); }
+
+/* --- footer ----------------------------------------------- */
+.foot {
+  /* Explicit gap: when this row is nested inside another flex row it can be
+     squeezed until space-between collapses and the two labels touch. */
+  gap: 0.9em;
+  font-size: calc(var(--tmin) * 0.94);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  font-weight: 700;
+  opacity: 0.9;
+}
+
+/* --- crown motif ------------------------------------------ */
+.crown { width: 1em; height: auto; fill: var(--yellow); display: block; }

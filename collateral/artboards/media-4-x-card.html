@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>media-4-x-card</title>
+<link rel="stylesheet" href="../base.css">
+<style>
+  body { display: grid; place-items: start center; }
+  .artboard {
+    --w: 1600px; --h: 900px;
+    font-size: calc(var(--w) / 44);
+    /* Wide, short formats (link cards, email banners) are viewed at close to
+       their native size in a feed or inbox rather than shrunk into a phone
+       thumbnail, so the legibility floor is relaxed for them specifically. */
+    --tmin: calc(var(--w) / 44);
+  }
+</style>
+</head>
+<body>
+<div class="artboard">
+<div class="stack pad-lg">
+  <div class="row between center"><div class="lockup">
+  <img src="../../assets/img/logo-main.jpg" alt="Clubs Leadership Academy">
+  <span class="rule"></span><img src="../../assets/img/logo-costaatt.jpg" alt="COSTAATT">
+</div>
+<div class="slab d d-md" style="text-align:center;line-height:.95">
+  Cohort 4<br><span style="font-size:1.5em">2026</span>
+</div></div>
+  <div class="grow row between center gap" style="align-items:center">
+    <div>
+      
+<h1 class="d d-xl">
+  <span class="row gap-s center" style="gap:.28em">
+    <span>Be the</span>
+<svg class="crown" viewBox="0 0 100 64" aria-hidden="true">
+  <path d="M6 60 L0 10 L26 30 L50 0 L74 30 L100 10 L94 60 Z"/>
+</svg>
+  </span>
+  <span class="shout" style="display:block">Leader</span>
+  <span style="display:block;font-size:.44em;line-height:1">your school needs</span>
+</h1>
+      <p class="t muted" style="margin-top:.6em;max-width:18em">A Mini-MBA for Student Leaders — Real skills. Real impact. Real you.</p>
+      <div style="margin-top:.9em">
+<span class="chip">Apply by September 1</span></div>
+    </div>
+    <div style="width:32%;aspect-ratio:1/1;position:relative;flex:0 0 auto">
+      <div class="ph-wrap soft" style="position:absolute;inset:0"><img src="../../assets/img/cohort1-icebreaker-1.jpg" alt=""></div>
+    </div>
+  </div>
+  
+<div class="row between foot muted">
+  <span>@leadership.academy.tt</span>
+  <span>weareleaders.academy</span>
+</div>
+</div></div>
+<script>
+/* Overflow probe — TWO kinds, because they fail differently.
+
+   1. Past the canvas: the artboard is overflow:hidden, so content running off
+      the sheet is clipped silently.
+   2. Past its own container: a flex child (.grow) can be squeezed below its
+      content height. The content then spills over the NEXT section and the
+      text visibly overlaps — while every box still sits inside the artboard,
+      so a bounds-only check reports all clear. This one shipped once already.
+
+   build/probe.mjs reads the result back via --dump-dom. */
+addEventListener('load', () => {
+  const ab = document.querySelector('.artboard');
+  const box = ab.getBoundingClientRect();
+  let over = 0, el = '', kind = '';
+
+  const note = (d, n, k) => {
+    if (d <= over) return;
+    over = d; kind = k;
+    el = n.tagName + '.' + (n.className || '-') + ' :: ' + (n.textContent || '').trim().slice(0, 30);
+  };
+
+  for (const n of ab.querySelectorAll('*')) {
+    if (!n.getClientRects().length) continue;
+    const r = n.getBoundingClientRect();
+    note(Math.max(r.bottom - box.bottom, r.right - box.right,
+                  box.top - r.top, box.left - r.left), n, 'canvas');
+  }
+
+  /* Container overflow, measured from CHILD ELEMENT rects rather than
+     scrollHeight. scrollHeight also counts glyphs poking outside a tight
+     line box, so with line-height:0.93 every display heading looked broken.
+     Child rects measure how the children actually STACK, which is the thing
+     that makes one section print on top of the next. */
+  const EXEMPT = /(ph-wrap|qr|artboard)/;
+  for (const n of ab.querySelectorAll('div, section')) {
+    if (EXEMPT.test(n.className || '')) continue;
+    // Inline children report the GLYPH box, which legitimately exceeds a tight
+    // line box — counting them flagged every large heading. Only block-level
+    // children tell you how content actually stacks.
+    const kids = [...n.children].filter(k => k.getClientRects().length &&
+      getComputedStyle(k).display !== 'inline');
+    if (!kids.length) continue;
+    const cs = getComputedStyle(n);
+    if (cs.position === 'absolute' || cs.display === 'none') continue;
+    const r = n.getBoundingClientRect();
+    const inner = r.bottom - parseFloat(cs.paddingBottom || 0);
+    const lowest = Math.max(...kids.map(k => k.getBoundingClientRect().bottom));
+    note(lowest - inner, n, 'self');
+  }
+
+  document.title = 'PROBE|' + Math.round(over) + '|' + kind + '|' +
+                   String(el).replace(/[<>|]/g, ' ').slice(0, 80);
+});
+</script>
+</body>
+</html>

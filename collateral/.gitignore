@@ -1,0 +1,8 @@
+# Review screenshots — regenerate with build/shoot-sheet.mjs
+build/_review/
+
+# Scratch from the font fetch
+fonts/gf.css
+
+# Never commit a dependency tree into a static site
+node_modules/
