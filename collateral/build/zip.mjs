@@ -83,15 +83,35 @@ CHECK BEFORE YOU SEND
   Open ${C.applyUrl} and confirm the form is live and accepting responses.
 `);
 
-const out = join(root, `${NAME}.zip`);
-await rm(out, { force: true });
+/* Split into two archives. The whole set is ~36 MB, over the 30 MB ceiling on
+   most upload paths (and awkward on WhatsApp). Social and print are also the
+   way the folders actually get used: one goes to whoever runs the accounts,
+   the other to whoever prints and distributes. */
+const PARTS = [
+  ['Social', ['1 - WhatsApp blast (1080x1080)',
+              '2 - Instagram Stories (1080x1920)',
+              '3 - Instagram posts (1080x1350)',
+              '5 - General media (mixed sizes)']],
+  ['Print',  ['4 - Flyers (A4)',
+              '6 - PDFs (clickable apply link)']],
+];
 
-// Compression-level 0: PNGs and PDFs are already compressed, so this packages
-// quickly instead of burning minutes for a percent or two.
-await run('powershell', ['-NoProfile', '-Command',
-  `Compress-Archive -Path '${stage}' -DestinationPath '${out}' -CompressionLevel Fastest`],
-  { timeout: 900_000 });
+const zipOne = async (label, folders) => {
+  const out = join(root, `${NAME}-${label}.zip`);
+  await rm(out, { force: true });
+  const paths = [
+    ...folders.map(f => `'${join(stage, f)}'`),
+    `'${join(stage, 'READ ME FIRST.txt')}'`,
+    ...(label === 'Social' ? [`'${join(stage, 'WhatsApp message copy.md')}'`] : []),
+  ].join(',');
+  // Fastest: PNGs and PDFs are already compressed, so heavy settings buy
+  // almost nothing and cost minutes.
+  await run('powershell', ['-NoProfile', '-Command',
+    `Compress-Archive -Path ${paths} -DestinationPath '${out}' -CompressionLevel Fastest`],
+    { timeout: 900_000 });
+  const { size } = await stat(out);
+  console.log(`${NAME}-${label}.zip — ${(size / 1048576).toFixed(1)} MB`);
+};
 
+for (const [label, folders] of PARTS) await zipOne(label, folders);
 await rm(stageRoot, { recursive: true, force: true });
-const { size } = await stat(out);
-console.log(`${NAME}.zip — ${(size / 1048576).toFixed(1)} MB`);
